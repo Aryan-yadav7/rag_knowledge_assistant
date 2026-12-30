@@ -24,3 +24,25 @@ def chunk_text(text, chunk_size=200, overlap=40):
             break
 
     return chunks
+
+assert chunk_text("", 3, 1) == []
+
+assert chunk_text("one two", 3, 1) == [
+    "one two"
+]
+
+assert chunk_text("one two three four five", 3, 1) == [
+    "one two three",
+    "three four five"
+]
+
+assert chunk_text("one two three four five six", 3, 1) == [
+    "one two three",
+    "three four five",
+    "five six"
+]
+
+assert chunk_text("one two three four", 2, 0) == [
+    "one two",
+    "three four"
+]
